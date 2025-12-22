@@ -14,6 +14,22 @@ while (placed < mineCount) {
   }
 }
 
+// 計算某一格周圍地雷數
+function countAdjacentMines(index) {
+  let count = 0;
+  const row = Math.floor(index / size);
+  const col = index % size;
+
+  for (let r = row - 1; r <= row + 1; r++) {
+    for (let c = col - 1; c <= col + 1; c++) {
+      if (r < 0 || r >= size || c < 0 || c >= size) continue;
+      const i = r * size + c;
+      if (mines[i]) count++;
+    }
+  }
+  return count;
+}
+
 // 建立棋盤
 for (let i = 0; i < size * size; i++) {
   const cell = document.createElement("div");
@@ -25,6 +41,12 @@ for (let i = 0; i < size * size; i++) {
     if (mines[i]) {
       cell.textContent = "💣";
       alert("Game Over");
+      return;
+    }
+
+    const number = countAdjacentMines(i);
+    if (number > 0) {
+      cell.textContent = number;
     }
   });
 
