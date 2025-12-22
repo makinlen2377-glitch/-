@@ -2,6 +2,8 @@ const board = document.getElementById("board");
 const size = 8;
 const mineCount = 10;
 
+let gameOver = false;
+
 const mines = Array(size * size).fill(false);
 
 // 隨機放地雷
@@ -35,15 +37,17 @@ for (let i = 0; i < size * size; i++) {
   const cell = document.createElement("div");
   cell.classList.add("cell");
 
-  // 左鍵：翻開
+  // 左鍵
   cell.addEventListener("click", function () {
-    // 如果已插旗，不可翻開
+    if (gameOver) return;
     if (cell.classList.contains("flag")) return;
+    if (cell.classList.contains("open")) return;
 
     cell.classList.add("open");
 
     if (mines[i]) {
       cell.textContent = "💣";
+      gameOver = true;
       alert("Game Over");
       return;
     }
@@ -54,11 +58,10 @@ for (let i = 0; i < size * size; i++) {
     }
   });
 
-  // 右鍵：插旗 / 取消插旗
+  // 右鍵插旗
   cell.addEventListener("contextmenu", function (event) {
     event.preventDefault();
-
-    // 已翻開的格子不能插旗
+    if (gameOver) return;
     if (cell.classList.contains("open")) return;
 
     if (cell.classList.contains("flag")) {
