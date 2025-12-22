@@ -14,7 +14,7 @@ while (placed < mineCount) {
   }
 }
 
-// 計算某一格周圍地雷數
+// 計算周圍地雷數
 function countAdjacentMines(index) {
   let count = 0;
   const row = Math.floor(index / size);
@@ -35,7 +35,11 @@ for (let i = 0; i < size * size; i++) {
   const cell = document.createElement("div");
   cell.classList.add("cell");
 
+  // 左鍵：翻開
   cell.addEventListener("click", function () {
+    // 如果已插旗，不可翻開
+    if (cell.classList.contains("flag")) return;
+
     cell.classList.add("open");
 
     if (mines[i]) {
@@ -47,6 +51,22 @@ for (let i = 0; i < size * size; i++) {
     const number = countAdjacentMines(i);
     if (number > 0) {
       cell.textContent = number;
+    }
+  });
+
+  // 右鍵：插旗 / 取消插旗
+  cell.addEventListener("contextmenu", function (event) {
+    event.preventDefault();
+
+    // 已翻開的格子不能插旗
+    if (cell.classList.contains("open")) return;
+
+    if (cell.classList.contains("flag")) {
+      cell.classList.remove("flag");
+      cell.textContent = "";
+    } else {
+      cell.classList.add("flag");
+      cell.textContent = "🚩";
     }
   });
 
